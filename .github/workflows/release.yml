@@ -13,13 +13,13 @@ jobs:
       contents: write
     steps:
       - name: Checkout Source
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
       - name: Set up Go
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@v7.1.0
         with:
           go-version-file: 'go.mod'
       - name: Install Task
-        uses: arduino/setup-task@v3
+        uses: arduino/setup-task@v3.0.0
         with:
           repo-token: "${{ secrets.GITHUB_TOKEN }}"
       - name: Compile all versions
@@ -35,12 +35,12 @@ jobs:
         run: task package-all
 
       - name: Generate SBOM
-        uses: CycloneDX/gh-gomod-generate-sbom@v2
+        uses: CycloneDX/gh-gomod-generate-sbom@v2.0.0
         with:
           version: v1
           args: mod -licenses -json -output bom.json
       - name: Create Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.0.6
         with:
           files: |
             bom.json
@@ -52,7 +52,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
       - name: Create Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.0.6
         with:
           draft: false
           prerelease: false
